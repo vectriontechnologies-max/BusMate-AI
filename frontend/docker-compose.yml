@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+
+  postgres:
+
+    image: postgres:16
+
+    container_name: busmate-postgres
+
+    restart: always
+
+    environment:
+
+      POSTGRES_USER: postgres
+
+      POSTGRES_PASSWORD: postgres
+
+      POSTGRES_DB: busmate
+
+    ports:
+
+      - "5432:5432"
+
+  redis:
+
+    image: redis
+
+    container_name: busmate-redis
+
+    restart: always
+
+    ports:
+
+      - "6379:6379"
